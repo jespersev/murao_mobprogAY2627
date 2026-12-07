@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'constants.dart';
@@ -27,6 +27,9 @@ class MuraoFakeNews extends StatelessWidget {
 
           theme: ThemeData(
             useMaterial3: true,
+            fontFamily: 'Roboto',
+            splashColor: FB_SECONDARY,
+            highlightColor: FB_SECONDARY,
             brightness: Brightness.light,
 
             colorScheme: const ColorScheme.light(
@@ -41,7 +44,8 @@ class MuraoFakeNews extends StatelessWidget {
 
             scaffoldBackgroundColor: APP_BACKGROUND,
             cardColor: CARD_BACKGROUND,
-            dividerColor: const Color(0xFFE4E4E7),
+            dividerColor: APP_DIVIDER,
+            dividerTheme: const DividerThemeData(color: APP_DIVIDER, thickness: 1),
           ),
 
           initialRoute: '/home',

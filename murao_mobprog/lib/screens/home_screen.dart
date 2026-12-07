@@ -1,9 +1,10 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,28 +16,12 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int selectedIndex = 0;
 
-  final List<String> titles = [APP_NAME, 'Notifications', 'Profile'];
+  final List<String> titles = [APP_NAME, 'Notifications', 'Jesper Sev Murao'];
 
   final List<Widget> screens = [
     const NewsFeedScreen(),
     const NotificationScreen(),
-    const Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircleAvatar(radius: 50, backgroundImage: AssetImage(PROFILE_IMAGE)),
-          SizedBox(height: 15),
-          Text(
-            'Jesper Sev Murao',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: TEXT_PRIMARY,
-            ),
-          ),
-        ],
-      ),
-    ),
+    const ProfileScreen(),
   ];
 
   @override
@@ -75,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
         type: BottomNavigationBarType.fixed,
         backgroundColor: CARD_BACKGROUND,
         selectedItemColor: FB_PRIMARY,
-        unselectedItemColor: TEXT_SECONDARY,
+        unselectedItemColor: TEXT_PRIMARY,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         onTap: (index) {

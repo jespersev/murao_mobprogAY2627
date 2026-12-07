@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../constants.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -14,6 +14,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   final List<Map<String, String>> notifications = [
     {
       'name': 'Ryan Garcia',
+      'imageUrl': 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Ryan_Garc%C3%ADa.png',
       'post': 'liked your post.',
       'description': 'Just now',
     },
@@ -74,6 +75,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     },
     {
       'name': 'LeBron James',
+      'imageUrl': 'assets/images/lbj.png',
       'post': 'reacted to your photo.',
       'description': '5 hours ago',
     },
@@ -121,15 +123,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
       child: ListView.separated(
         itemCount: notifications.length,
         separatorBuilder: (context, index) {
-          return const Divider(height: 1);
+          return const Divider(height: 1, thickness: 1, color: APP_DIVIDER);
         },
         itemBuilder: (context, index) {
           final item = notifications[index];
 
-          return notif.Notification(
+          return notif.CustomInformation(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
+            imageUrl: item['imageUrl'] ?? '',
           );
         },
       ),

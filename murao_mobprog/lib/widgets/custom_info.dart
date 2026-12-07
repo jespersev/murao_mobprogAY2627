@@ -1,20 +1,25 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
+import 'adaptive_image.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({
+class CustomInformation extends StatelessWidget {
+  const CustomInformation({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.imageUrl = "",
+    this.icon,
   });
 
   final String name;
   final String post;
   final String description;
+  final String imageUrl;
+  final Widget? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +30,10 @@ class Notification extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 25.r,
-            backgroundColor: FB_LIGHT_PRIMARY,
-            child: Icon(Icons.person, color: FB_PRIMARY, size: 30.sp),
+            backgroundColor: FB_SECONDARY,
+            child: ClipOval(child: SizedBox.expand(child: imageUrl.trim().isEmpty
+                ? Center(child: IconTheme(data: const IconThemeData(color: FB_PRIMARY, size: 24), child: icon ?? const Icon(Icons.person)))
+                : AdaptiveImage(source: imageUrl, avatar: true))),
           ),
           SizedBox(width: 10.w),
           Expanded(
@@ -46,7 +53,7 @@ class Notification extends StatelessWidget {
                   text: description,
                   fontSize: 12.sp,
                   color: TEXT_SECONDARY,
-                  fontStyle: FontStyle.italic,
+                  fontStyle: FontStyle.normal,
                 ),
               ],
             ),

@@ -1,11 +1,13 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
+import 'adaptive_image.dart';
+import 'post_interaction_bar.dart';
 
-class NewsFeedCard extends StatefulWidget {
-  const NewsFeedCard({
+class PostCard extends StatefulWidget {
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -16,6 +18,8 @@ class NewsFeedCard extends StatefulWidget {
     this.numOfShares = 0,
     this.hasImage = false,
     this.imagePath = '',
+    this.imageUrl = '',
+    this.profileImageUrl = '',
   });
 
   final String userName;
@@ -27,44 +31,15 @@ class NewsFeedCard extends StatefulWidget {
   final int numOfShares;
   final bool hasImage;
   final String imagePath;
+  final String imageUrl;
+  final String profileImageUrl;
 
   @override
-  State<NewsFeedCard> createState() => _NewsFeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsFeedCardState extends State<NewsFeedCard> {
+class _PostCardState extends State<PostCard> {
   bool isLiked = false;
-
-  Widget actionButton({
-    required IconData icon,
-    required String label,
-    required Color color,
-    required VoidCallback onPressed,
-  }) {
-    return Expanded(
-      child: TextButton(
-        onPressed: onPressed,
-        style: TextButton.styleFrom(
-          padding: EdgeInsets.symmetric(vertical: 10.h),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 19.sp, color: color),
-            SizedBox(width: 5.w),
-            Flexible(
-              child: CustomText(
-                text: label,
-                fontSize: 12.sp,
-                color: color,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +48,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     return Card(
       color: CARD_BACKGROUND,
       elevation: 0,
+      surfaceTintColor: Colors.transparent,
       margin: EdgeInsets.symmetric(horizontal: 8.w, vertical: 7.h),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       child: Padding(
@@ -84,7 +60,10 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               children: [
                 CircleAvatar(
                   radius: 21.r,
-                  backgroundImage: AssetImage(widget.profileImage),
+                  child: ClipOval(child: SizedBox.expand(child: AdaptiveImage(
+                    source: widget.profileImageUrl.isEmpty ? widget.profileImage : widget.profileImageUrl,
+                    avatar: true,
+                  ))),
                 ),
                 SizedBox(width: 10.w),
                 Expanded(
@@ -95,7 +74,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                         text: widget.userName,
                         fontSize: 15.sp,
                         color: TEXT_PRIMARY,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                       SizedBox(height: 3.h),
                       Row(
@@ -128,85 +107,29 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               color: TEXT_PRIMARY,
             ),
 
-            if (widget.hasImage) ...[
+            if (widget.hasImage || widget.imageUrl.isNotEmpty) ...[
               SizedBox(height: 10.h),
               ClipRRect(
-                borderRadius: BorderRadius.circular(5.r),
+                borderRadius: BorderRadius.circular(10.r),
                 child: SizedBox(
                   width: double.infinity,
                   height: 400,
-                  child: widget.imagePath.isNotEmpty
-                      ? Image.asset(widget.imagePath, fit: BoxFit.cover)
-                      : const Placeholder(),
+                  child: AdaptiveImage(source: widget.imageUrl.isNotEmpty ? widget.imageUrl : widget.imagePath),
                 ),
               ),
             ],
 
             SizedBox(height: 12.h),
 
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(4.r),
-                  decoration: const BoxDecoration(
-                    color: FB_PRIMARY,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(Icons.thumb_up, color: Colors.white, size: 11.sp),
-                ),
-                SizedBox(width: 5.w),
-                CustomText(
-                  text: '$likes',
-                  fontSize: 12.sp,
-                  color: TEXT_SECONDARY,
-                ),
-                const Spacer(),
-                CustomText(
-                  text: '${widget.numOfComments} comments',
-                  fontSize: 11.sp,
-                  color: TEXT_SECONDARY,
-                ),
-                SizedBox(width: 10.w),
-                CustomText(
-                  text: '${widget.numOfShares} shares',
-                  fontSize: 11.sp,
-                  color: TEXT_SECONDARY,
-                ),
-              ],
+            PostInteractionBar(
+              liked: isLiked,
+              likes: likes,
+              comments: widget.numOfComments,
+              shares: widget.numOfShares,
+              onLike: () => setState(() => isLiked = !isLiked),
+              onComment: () {},
+              onShare: () {},
             ),
-
-            SizedBox(height: 6.h),
-
-            const Divider(height: 1),
-
-            Row(
-              children: [
-                actionButton(
-                  icon: isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
-                  label: 'Like',
-                  color: isLiked ? FB_PRIMARY : TEXT_SECONDARY,
-                  onPressed: () {
-                    setState(() {
-                      isLiked = !isLiked;
-                    });
-                  },
-                ),
-                actionButton(
-                  icon: Icons.chat_bubble_outline_rounded,
-                  label: 'Comment',
-                  color: TEXT_SECONDARY,
-                  onPressed: () {},
-                ),
-                actionButton(
-                  icon: Icons.reply_rounded,
-                  label: 'Share',
-                  color: TEXT_SECONDARY,
-                  onPressed: () {},
-                ),
-              ],
-            ),
-
-            const Divider(height: 1),
 
             SizedBox(height: 10.h),
 
@@ -243,7 +166,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               text: 'View comments',
               fontSize: 12.sp,
               color: TEXT_PRIMARY,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ],
         ),
