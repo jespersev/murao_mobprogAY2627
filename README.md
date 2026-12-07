@@ -34,4 +34,4 @@ I learned how to create a notification screen and navigate between different scr
 
 ### Discussion
 
-I reused PostCard in the newsfeed and profile screens, and CustomInformation in the notifications and About tab. I used GridView for the photos tab. One challenge was handling local and network images when the image path was empty or invalid. I created a reusable AdaptiveImage widget that checks the source and displays a fallback icon if the image cannot load. I also used Flutter Material widgets consistently to avoid the MaterialLocalizations error.
+I reused the PostCard widget for my profile posts and CustomInformation for my About tab. I also customized my profile name, followers, and following, and used GridView to display my photos. One of the challenges I encountered was handling local and network images, which I fixed by using a reusable image widget with a fallback for missing images. I learned how reusing widgets makes coding easier and avoids repeating the same code.
