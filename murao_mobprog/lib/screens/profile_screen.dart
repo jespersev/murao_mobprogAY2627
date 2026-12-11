@@ -7,7 +7,6 @@ import '../widgets/post_card.dart';
 import '../widgets/custom_text.dart';
 
 import '../constants.dart';
-import '../widgets/adaptive_image.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
