@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 import 'custom_info.dart' show AdaptiveImage;
 
@@ -50,7 +51,27 @@ class _PostCardState extends State<PostCard> {
       surfaceTintColor: Colors.transparent,
       margin: EdgeInsets.symmetric(horizontal: 8.w, vertical: 7.h),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-      child: Padding(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12.r),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DetailScreen(
+                userName: widget.userName,
+                postContent: widget.postContent,
+                date: widget.date,
+                numOfLikes: likes,
+                imageUrl: widget.imageUrl.isNotEmpty
+                    ? widget.imageUrl
+                    : (widget.hasImage ? widget.imagePath : ''),
+                profileImageUrl: widget.profileImageUrl.isNotEmpty
+                    ? widget.profileImageUrl : widget.profileImage,
+              ),
+            ),
+          );
+        },
+        child: Padding(
         padding: EdgeInsets.all(12.r),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,6 +189,7 @@ class _PostCardState extends State<PostCard> {
               fontWeight: FontWeight.w600,
             ),
           ],
+        ),
         ),
       ),
     );

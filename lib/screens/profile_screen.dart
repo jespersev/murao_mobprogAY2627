@@ -191,11 +191,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _about() {
     return Column(children: const [
-      CustomInformation(name: 'Works at', post: 'NBA', description: 'Courtside Water Distributor', icon: Icon(Icons.sports_basketball)),
-      CustomInformation(name: 'Studies at', post: 'National University Manila', description: 'BS Information Technology', imageUrl: 'assets/images/NUCCITLogo_Black.png'),
-      CustomInformation(name: 'Lives in', post: 'Marikina City, Philippines', description: '', icon: Icon(Icons.location_on)),
-      CustomInformation(name: 'Relationship status', post: 'Single', description: '', icon: Icon(Icons.favorite)),
-      CustomInformation(name: 'Birthday', post: 'January 7', description: '', icon: Icon(Icons.cake)),
+      CustomInformation(atProfile: true, name: 'Works at', post: 'NBA', description: 'Courtside Water Distributor', icon: Icon(Icons.sports_basketball)),
+      CustomInformation(atProfile: true, name: 'Studies at', post: 'National University Manila', description: 'BS Information Technology', imageUrl: 'assets/images/NUCCITLogo_Black.png'),
+      CustomInformation(atProfile: true, name: 'Lives in', post: 'Marikina City, Philippines', description: '', icon: Icon(Icons.location_on)),
+      CustomInformation(atProfile: true, name: 'Relationship status', post: 'Single', description: '', icon: Icon(Icons.favorite)),
+      CustomInformation(atProfile: true, name: 'Birthday', post: 'January 7', description: '', icon: Icon(Icons.cake)),
     ]);
   }
 
